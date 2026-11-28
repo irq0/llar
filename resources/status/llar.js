@@ -122,7 +122,9 @@ var readerIsItem =
 var readerItemListOrigin = null;
 var readerNavigationTarget = null;
 var readerPageLeaving = false;
-var readerListRestoring = false;
+var readerListRestorePosition = null;
+var readerListRestoreFrame = null;
+var readerListRestoreTimer = null;
 
 function setReaderHistoryState(key, value) {
   var state = Object.assign({}, window.history.state);
@@ -156,7 +158,9 @@ function transferReaderListOrigin() {
     ? {
         url: window.location.href,
         context: document.body.dataset.readerListUrl || window.location.href,
-        position: readerListReset ? null : readerListPosition(),
+        position: readerListReset
+          ? null
+          : readerListRestorePosition || readerListPosition(),
       }
     : readerItemListOrigin;
   try {
@@ -243,13 +247,17 @@ function readerListPosition() {
 }
 
 function saveReaderListPosition() {
-  if (readerListReset || readerPageLeaving || readerListRestoring) return;
+  if (readerListReset || readerPageLeaving || readerListRestorePosition) return;
   var position = readerListPosition();
   if (position) setReaderHistoryState(readerListPositionStateKey, position);
 }
 
 function scheduleReaderListPositionSave() {
   clearTimeout(readerListPositionSaveTimer);
+  if (readerListRestorePosition) {
+    scheduleReaderListRestore();
+    return;
+  }
   readerListPositionSaveTimer = setTimeout(function () {
     readerListPositionSaveTimer = null;
     saveReaderListPosition();
@@ -267,7 +275,7 @@ function handleReaderLinkActivation(event) {
   if (!target) return;
 
   if (readerIsList) {
-    readerListRestoring = false;
+    stopReaderListRestore();
     flushReaderListPositionSave();
   }
 
@@ -300,9 +308,10 @@ function handleReaderLinkActivation(event) {
 function restoreReaderListPosition() {
   var state = window.history.state;
   var saved =
-    state && typeof state === "object"
+    readerListRestorePosition ||
+    (state && typeof state === "object"
       ? state[readerListPositionStateKey]
-      : null;
+      : null);
   if (!saved) return;
 
   var anchor = (saved.anchors || []).find(function (candidate) {
@@ -315,10 +324,10 @@ function restoreReaderListPosition() {
       anchor === saved.anchors[0]
         ? anchor.top
         : Math.max(0, toolbar ? toolbar.getBoundingClientRect().bottom : 0);
-    window.scrollBy({
-      top: item.getBoundingClientRect().top - top,
-      behavior: "instant",
-    });
+    var delta = item.getBoundingClientRect().top - top;
+    if (Math.abs(delta) >= 1) {
+      window.scrollTo({ top: window.scrollY + delta, behavior: "instant" });
+    }
   } else if (Number.isFinite(saved.scrollY)) {
     window.scrollTo({ top: saved.scrollY, behavior: "instant" });
   }
@@ -330,11 +339,25 @@ function readerListNavigationType() {
   return entries.length ? entries[0].type : null;
 }
 
-function scheduleReaderListScroll(callback) {
-  // Wait until after pageshow and one complete layout before overriding or
-  // correcting the browser's native scroll restoration.
-  window.requestAnimationFrame(function () {
-    window.requestAnimationFrame(callback);
+function stopReaderListRestore() {
+  readerListRestorePosition = null;
+  clearTimeout(readerListRestoreTimer);
+  window.cancelAnimationFrame(readerListRestoreFrame);
+  readerListRestoreFrame = null;
+}
+
+function scheduleReaderListRestore() {
+  if (!readerListRestorePosition || readerPageLeaving) return;
+  // Stop after one quiet second so later browser UI scrolling stays native.
+  clearTimeout(readerListRestoreTimer);
+  readerListRestoreTimer = setTimeout(stopReaderListRestore, 1000);
+  if (readerListRestoreFrame !== null) return;
+  readerListRestoreFrame = window.requestAnimationFrame(function () {
+    readerListRestoreFrame = window.requestAnimationFrame(function () {
+      readerListRestoreFrame = null;
+      if (readerListRestorePosition && !readerPageLeaving)
+        restoreReaderListPosition();
+    });
   });
 }
 
@@ -346,12 +369,22 @@ if (readerIsList || readerIsItem) {
 }
 
 if (readerIsList) {
-  // Loading images and native scrolling must not overwrite the position being restored.
-  readerListRestoring = !!window.history.state?.[readerListPositionStateKey];
+  // Native restoration and late layout changes must not become a new reading position.
+  readerListRestorePosition =
+    window.history.state?.[readerListPositionStateKey];
+  ["touchstart", "pointerdown", "wheel", "keydown", "focusin"].forEach(
+    function (type) {
+      window.addEventListener(type, stopReaderListRestore, { passive: true });
+    },
+  );
   window.addEventListener("scroll", scheduleReaderListPositionSave, {
     passive: true,
   });
   window.addEventListener("resize", scheduleReaderListPositionSave);
+  var readerListMain = document.getElementById("reader-main");
+  if (readerListMain && window.ResizeObserver) {
+    new ResizeObserver(scheduleReaderListRestore).observe(readerListMain);
+  }
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "hidden") {
       flushReaderListPositionSave();
@@ -364,11 +397,9 @@ window.addEventListener("pageshow", function () {
   if (!document.body.classList.contains("reader-mode-list-items")) return;
 
   if (window.history.state?.[readerListPositionStateKey]) {
-    readerListRestoring = true;
-    scheduleReaderListScroll(function () {
-      restoreReaderListPosition();
-      readerListRestoring = false;
-    });
+    readerListRestorePosition =
+      window.history.state[readerListPositionStateKey];
+    scheduleReaderListRestore();
   } else {
     window.scrollTo(0, 0);
     // Native reload restoration can run after pageshow. Correct it again in

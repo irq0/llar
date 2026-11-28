@@ -65,6 +65,8 @@ export async function listLink(page, name, isMobile) {
 }
 
 export async function align(page, index = 12) {
+  // The exact scroll below represents a new user gesture, not browser restoration.
+  await page.locator("body").dispatchEvent("touchstart");
   const row = page.locator(rows).nth(index);
   const id = await row.getAttribute("id");
   await row.evaluate((element) =>
@@ -116,14 +118,24 @@ export async function restored(page, before) {
   await expect(page).toHaveURL(before.url);
   await expect
     .poll(
-      async () =>
-        Math.abs(
-          (await page
-            .locator(`#${before.id}`)
-            .evaluate((element) => element.getBoundingClientRect().top)) -
-            before.top,
+      () =>
+        page.locator(`#${before.id}`).evaluate(
+          (element, top) =>
+            new Promise((resolve) => {
+              const started = performance.now();
+              function sample() {
+                const difference = Math.abs(
+                  element.getBoundingClientRect().top - top,
+                );
+                if (difference > 8 || performance.now() - started >= 500)
+                  resolve(difference);
+                else requestAnimationFrame(sample);
+              }
+              requestAnimationFrame(sample);
+            }),
+          before.top,
         ),
-      { message: `Restore ${before.id} within 8 px of ${before.top}` },
+      { message: `Keep ${before.id} within 8 px of ${before.top} for 500 ms` },
     )
     .toBeLessThanOrEqual(8);
 }

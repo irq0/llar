@@ -52,7 +52,12 @@ Tests of time-relative filters such as `today` need a separate clock fixture.
 The current scenarios do not write blobs or start background jobs. Extend reset before adding those scenarios.
 
 The suite covers Preview, Headlines, and Gallery in desktop Chromium, mobile Chromium, and mobile WebKit.
-It asserts nonzero departure scroll, the original URL, and item position within eight pixels.
+It asserts nonzero departure scroll, the original URL, and item position within eight pixels for 500 milliseconds.
+Timing regressions simulate late automatic scrolling and preview layout changes after restoration.
+They also test that user input releases restoration and that Reload preserves the saved position during a pending correction.
+Restoration stops after one second without scroll or layout changes, so later browser UI scrolling remains available.
+Mobile input tests use a real tap followed by a programmed scroll because Playwright has no touch-drag API.
+These cases do not reproduce Safari's native toolbar or swipe gestures on a physical device.
 Additional cases cover ranked batches, fragment links, Inspect, separate visits, blocked storage, and database reset.
 The tests do not replace page HTML or mock LLAR's API responses.
 The focused artificial-page tests remain useful for delayed images and missing-item edge cases.

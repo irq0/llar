@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Reader: Protect restored list positions from late automatic scrolling and
+  preview layout changes. Let touch, wheel, pointer, and keyboard input take over.
 - Reader: Restore list positions without browser referrers. Preserve WebKit history
   entries during navigation and restore positions without a scroll animation.
 - Reader: Correct translucent accent colors that mixed comma-separated RGB

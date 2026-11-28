@@ -520,6 +520,7 @@ test("Reader list restores for Back and Reload; explicit refresh starts at the t
   assert.equal(Math.round(restored.itemTop), 0, JSON.stringify(restored));
   assert.equal(Math.round(restored.savedPosition.scrollY), 700);
 
+  await page.locator("body").dispatchEvent("touchstart");
   await page.evaluate(() => window.scrollTo(0, 650));
   await page.reload({ waitUntil: "load" });
   await page.evaluate(
@@ -532,6 +533,7 @@ test("Reader list restores for Back and Reload; explicit refresh starts at the t
   );
   assert.equal(Math.round(await page.evaluate(() => window.scrollY)), 650);
 
+  await page.locator("body").dispatchEvent("touchstart");
   await page.evaluate(() => window.scrollTo(0, 650));
   const historyLengthBeforeReload = await page.evaluate(() => history.length);
   await Promise.all([

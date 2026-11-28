@@ -160,6 +160,8 @@ async function activate(page, selector) {
 }
 
 async function openFromPosition(page, id = 5) {
+  // The exact scroll below represents a new user gesture.
+  await page.locator("body").dispatchEvent("touchstart");
   await page.locator(`#item-${id}`).evaluate((el) => {
     window.scrollBy({
       top: el.getBoundingClientRect().top + 20,
