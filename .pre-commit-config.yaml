@@ -20,7 +20,7 @@ repos:
       - id: check-case-conflict
 
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: a76b92851fc9eede9f9bc4073eb55202f34eb0df  # frozen: 0.39.0
+    rev: 5cd68003238a7d47422b94d96a5fa492667cc92c  # frozen: 0.40.0
     hooks:
       - id: check-compose-spec
       - id: check-dependabot
@@ -58,7 +58,7 @@ repos:
           )$
 
   - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: d4df4cec471ce155946474590d7b95920f623ccb  # frozen: v0.24.2
+    rev: f9ea9a3fc0aa417e7aa0eef0d2477acbc75278c3  # frozen: v0.25.0
     hooks:
       - id: markdownlint-cli2
 
@@ -69,22 +69,22 @@ repos:
         types_or: [css, javascript]
 
   - repo: https://github.com/pre-commit/mirrors-eslint
-    rev: 73e3fe97594aeeb7151061de3b7792b5fc451e55  # frozen: v10.15.0
+    rev: 918ba831e73a40eaa71797a31018d05e1a04a772  # frozen: v10.17.0
     hooks:
     -   id: eslint
         additional_dependencies:
-          - 'eslint@10.15.0'
+          - 'eslint@10.17.0'
           - '@eslint/js@10.0.1'
-          - 'globals@17.14.0'
+          - 'globals@17.15.1'
 
   - repo: https://github.com/thibaudcolas/pre-commit-stylelint
-    rev: e48ba09830adcf6ad3351bde49abdf5b46b13c16  # frozen: v18.0.0
+    rev: a0809dee6e8363266af261eaa51fea8a2d7999af  # frozen: v18.3.0
     hooks:
     -   id: stylelint
         # Stylelint 18 no longer searches the hook's global packages for shared configs.
         entry: bash -c 'stylelint --config-basedir "$(npm root -g)" "$@"' --
         args: ["--fix"]
-        additional_dependencies: ['stylelint@18.0.0', 'stylelint-config-standard@41.0.0']
+        additional_dependencies: ['stylelint@18.3.0', 'stylelint-config-standard@41.1.0']
 
   - repo: local
     hooks:
@@ -97,7 +97,7 @@ repos:
         exclude: '(^|/)\.#'
 
   - repo: https://github.com/streetsidesoftware/cspell-cli
-    rev: d3550f5482c2ed73e13f59eb33d95db4678a9343  # frozen: v10.4.1
+    rev: 511d45e2dfb5339e0f29567751f0e5aca69336ae  # frozen: v10.7.0
     hooks:
     - id: cspell
       args:
