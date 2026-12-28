@@ -7,22 +7,60 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.0.0] - 2026-12-28
+
+### Upgrade notes
+
+- Before upgrading, remove `:keep-orig?` from `$extract` calls.
+  Use the separate source snapshot to inspect the retained input.
+- Remove `src/twitter-search` and `src/twitter-timeline` from runtime
+  configuration. These sources no longer load.
+- Startup applies a database migration that adds the `source-snapshot` data
+  type. A rollback keeps this type and stored snapshots.
+- Existing items do not gain source snapshots automatically. LLAR stores a
+  snapshot when content next passes through extraction. To extract stored
+  HTML, configure `($extract :from :contents)` and reapply rules from the
+  dashboard.
+
 ### Added
 
 - Browser tests: Run Reader navigation against a disposable local LLAR and
   PostgreSQL instance with repeatable demo data and reset before each scenario.
+  Cover list-position restoration in desktop Chromium, mobile Chromium, and mobile WebKit.
+- Feed media: Read image, audio, and video attachments from RSS and Atom
+  enclosures and Media RSS. Cache images locally. Normalize audio and video
+  metadata for podcast downloads.
+- Reddit and Reader: Keep Reddit-hosted images, gallery order, and video
+  metadata. Show cached images with article content. Show attachment counts
+  in Reader lists and the Reading Queue.
+- Extraction: Use `($extract :from :contents)` to extract articles from received
+  email or stored HTML. Use the optional CSS `:selector` to select the article
+  body.
+- Source snapshots: Store a sanitized copy of the input for repeat extraction
+  without another download. Show this source snapshot separately in the Reader.
+- Dashboard: Preview and reapply source post-processing rules to stored items.
+  Open the expandable section in each source’s table details. The default
+  selection is the newest 100 items from the last 30 days. Reprocessing
+  preserves tags, reading progress, and annotations. It prevents updates to
+  that source from running at the same time.
 
 ### Changed
 
 - Reader: Keep main list titles the same size and weight after marking items read.
-- Dependencies: Update JVM libraries, article extraction and browser tooling,
-  jQuery to 4.1.0, DataTables to 3.1.8, IBM Plex Sans and Sans Condensed,
-  yt-dlp, and CI hooks.
+- Reader: Briefly highlight the landing paragraph after a reading step.
+  Fade the highlight unless reduced motion is enabled.
+- Bookmark capture: Skip the shared source workers when no capture is ready.
+  This prevents empty polls from appearing overdue while sources update.
+- Dependencies: Update JVM libraries, article extraction and browser tools,
+  Bootstrap to 5.3.9, jQuery to 4.1.0, DataTables to 3.1.8, IBM Plex Sans and
+  Sans Condensed, yt-dlp, and CI hooks.
 - Article processing: Update the English and German OpenNLP tokenizer and
   part-of-speech models to 1.4.0.
+- Dashboard: Keep Fetch visible. Put Mark all read, Reapply rules, and fetch
+  options in the source actions menu. Use a chevron to expand source details.
 - Tests: Upgrade Testcontainers to 2.0.5 and remove its unused PostgreSQL module.
-- Development: Add a macOS test wrapper for Apple Container and Socktainer,
-  with test commands for agents.
+- Development: Add a macOS test wrapper for Apple Container and Socktainer.
+  Include test commands for agents.
 
 ### Fixed
 
@@ -30,26 +68,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   preview layout changes. Let touch, wheel, pointer, and keyboard input take over.
 - Reader: Restore list positions without browser referrers. Preserve WebKit history
   entries during navigation and restore positions without a scroll animation.
-- Reader: Correct translucent accent colors that mixed comma-separated RGB
+- Reader: Keep the list position when returning through list links or using browser Reload.
+  Preserve the originating batch and place the next surviving item below the toolbar.
+  Make article filter links open their lists. Keep explicit list refresh at the top.
+- Reader: Restore mobile double-tap paragraph scrolling by handling touch events directly.
+- URLs: Encode spaces while preserving existing escapes and plus signs.
+  Keep Reddit posts whose URLs contain spaces. Repair entirely encoded
+  absolute and root-relative URLs.
+- Reader: Show the annotation toggle in the item top bar in focus mode.
+- Tests: Wait for PostgreSQL's final readiness signal before running database
+  migrations. This prevents intermittent failures when integration tests start.
+- Reader: Correct highlight positions when selections start or end at element
+  boundaries. Reject empty highlight quotes.
+- Bookmark capture: Preserve article content and source snapshots when saving
+  a previously captured URL again.
+- Reader: Fix translucent accent colors that mixed comma-separated RGB
   variables with slash-separated alpha values.
-- Development: Resolve the shared CSS lint configuration in Stylelint 18 hooks.
+- Development: Fix how Stylelint 18 hooks find the shared CSS lint configuration.
+- Development: Suppress false `inline def` lint warnings in the browser test setup.
 
 ### Removed
 
-- Sources: Remove the legacy `src/twitter-search` and `src/twitter-timeline`
-  integrations and their obsolete Netty 3 dependency chain. Existing Twitter
-  source forms must be removed from runtime configuration; previously stored
-  tweet items remain readable.
-
-### Security
-
-- Article extraction: Update Metascraper to 7.0.7 and update the HTML and CSS
-  selector parsers. Skip optional metadata extraction on unusually large or
-  deeply nested pages.
-- Container: Install Ubuntu security updates for the account management tools.
-- Container: Remove unused npm/npx tooling and the Ubuntu Pebble service
-  manager from the runtime image, and exclude Hickory's unused ClojureScript
-  dependency.
+- Extraction: Remove `:keep-orig?`, which appended the original content to the
+  extracted article. Use separate source snapshots instead.
+- Sources: Remove `src/twitter-search`, `src/twitter-timeline`, and their
+  obsolete Netty 3 dependencies. Previously stored tweet items remain readable.
 
 ## [5.1.0] - 2026-10-24
 
@@ -464,7 +507,9 @@ You can now add a GitHub repository as a source and follow its activity.
 
 ### initial tagged release
 
-[Unreleased]: https://github.com/irq0/llar/compare/5.0.0...HEAD
+[Unreleased]: https://github.com/irq0/llar/compare/6.0.0...HEAD
+[6.0.0]: https://github.com/irq0/llar/compare/5.1.0...6.0.0
+[5.1.0]: https://github.com/irq0/llar/compare/5.0.0...5.1.0
 [5.0.0]: https://github.com/irq0/llar/compare/4.0.0...5.0.0
 [4.0.0]: https://github.com/irq0/llar/compare/3.1.0...4.0.0
 [3.1.0]: https://github.com/irq0/llar/compare/3.0.0...3.1.0
