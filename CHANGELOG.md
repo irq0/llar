@@ -43,6 +43,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- Article extraction: Update Metascraper to 7.0.7 and update the HTML and CSS
+  selector parsers. Skip optional metadata extraction on unusually large or
+  deeply nested pages.
+- Container: Install Ubuntu security updates for the account management tools.
 - Container: Remove unused npm/npx tooling and the Ubuntu Pebble service
   manager from the runtime image, and exclude Hickory's unused ClojureScript
   dependency.

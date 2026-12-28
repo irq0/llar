@@ -36,6 +36,22 @@ test("extracts passive metadata from the original head", async () => {
   assert.equal(result.metadata.publisher, "Example Publisher");
 });
 
+test("keeps extracting articles outside the metadata budget", async () => {
+  const head = '<meta name="author" content="Ada Author">';
+  const pages = [
+    "<span></span>".repeat(4096),
+    "<div>".repeat(65) + "Sidebar" + "</div>".repeat(65),
+  ];
+  for (const page of pages) {
+    const result = await extract(
+      `<html><head>${head}</head><body>${articleBody}<aside>${page}</aside></body></html>`,
+      "https://example.com/article",
+    );
+    assert.deepEqual(result.metadata, {});
+    assert.match(result.content, /A sufficiently long article sentence/);
+  }
+});
+
 test("sanitizes rendered content while preserving normalized lazy images", async () => {
   const html = `<!doctype html><html><head>
     <meta http-equiv="refresh" content="0; url=https://attacker.invalid">

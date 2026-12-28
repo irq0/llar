@@ -2,6 +2,7 @@
 
 const fs = require("fs");
 const { Readability } = require("@mozilla/readability");
+const { load } = require("cheerio");
 const createDOMPurify = require("dompurify");
 const { JSDOM } = require("jsdom");
 
@@ -21,6 +22,23 @@ const scrapeMetadata = require("metascraper")([
   require("metascraper-url")(),
   require("metascraper-amazon")(),
 ]);
+
+// shortcut: bound work in Cheerio's DOM helpers until it supports domutils 4.1.
+function withinMetadataBudget(root) {
+  let remaining = 4096;
+  function visit(node, depth) {
+    for (let sibling = node; sibling; sibling = sibling.next) {
+      if (
+        --remaining < 0 ||
+        depth > 64 ||
+        !visit(sibling.firstChild, depth + 1)
+      )
+        return false;
+    }
+    return true;
+  }
+  return visit(root.firstChild, 1);
+}
 
 const RENDER_SANITIZE_CONFIG = {
   USE_PROFILES: { html: true },
@@ -45,7 +63,11 @@ async function extract(html, url, { selector, from } = {}) {
 
   // Cheerio and JSDOM are inert here: neither executes scripts nor loads page
   // resources. Only the extracted content crosses LLAR's rendering boundary.
-  const metadata = url ? await scrapeMetadata({ url, html }) : {};
+  const htmlDom = url ? load(html, { baseURI: url }) : null;
+  const metadata =
+    htmlDom && withinMetadataBudget(htmlDom.root()[0])
+      ? await scrapeMetadata({ url, htmlDom })
+      : {};
   const dom = new JSDOM(html, url ? { url } : {});
   const document = dom.window.document;
   // Keep selector structure and lazy-image attributes, but no executable page content.

@@ -15,7 +15,9 @@ RUN rm -f /usr/bin/pebble && \
   ln -fs /usr/share/zoneinfo/Europe/Berlin /etc/localtime
 
 RUN sed -i "s|http://archive.ubuntu.com/ubuntu|${UBUNTU_MIRROR}|g" /etc/apt/sources.list.d/ubuntu.sources && \
-  apt-get update && apt-get -y --no-install-recommends install \
+  apt-get -o APT::Update::Error-Mode=any update && \
+  apt-get -y --no-install-recommends install --only-upgrade passwd && \
+  apt-get -y --no-install-recommends install \
   atomicparsley \
   ca-certificates \
   diction \
