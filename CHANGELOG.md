@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dependencies: Update JVM libraries, article extraction and browser tooling,
   jQuery to 4.1.0, DataTables to 3.1.8, IBM Plex Sans and Sans Condensed,
   yt-dlp, and CI hooks.
+- Article processing: Update the English and German OpenNLP tokenizer and
+  part-of-speech models to 1.4.0.
 - Tests: Upgrade Testcontainers to 2.0.5 and remove its unused PostgreSQL module.
 - Development: Add a macOS test wrapper for Apple Container and Socktainer,
   with test commands for agents.

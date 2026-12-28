@@ -17,8 +17,8 @@
    :de (with-open [rdr (io/reader (io/resource "stopwords_de.txt"))] (set (line-seq rdr)))})
 
 (def tokenizer
-  {:en (nlp/make-tokenizer (io/resource "opennlp-en-ud-ewt-tokens-1.3-2.5.4.bin"))
-   :de (nlp/make-tokenizer (io/resource "opennlp-de-ud-gsd-tokens-1.3-2.5.4.bin"))})
+  {:en (nlp/make-tokenizer (io/resource "opennlp-en-ud-ewt-tokens-1.4-3.0.1.bin"))
+   :de (nlp/make-tokenizer (io/resource "opennlp-de-ud-gsd-tokens-1.4-3.0.1.bin"))})
 
 (def name-find
   {:de [(nlp/make-name-finder (io/resource "nlp/models/en-ner-location.bin"))
@@ -27,7 +27,7 @@
         (nlp/make-name-finder (io/resource "nlp/models/en-ner-organization.bin"))
         (nlp/make-name-finder (io/resource "nlp/models/en-ner-person.bin"))]})
 
-;; UD UPOS tagset (used by opennlp-models 1.3.0 / OpenNLP 2.x)
+;; The English and German models use Universal Dependencies part-of-speech tags.
 ;; Verbs: VERB (main verbs) — AUX excluded (auxiliaries are not content words)
 (nlp-filter/pos-filter verbs-de-en #"^VERB$")
 ;; Keep everything except punctuation (PUNCT) and symbols (SYM)
@@ -36,8 +36,8 @@
 (nlp-filter/pos-filter nouns-ud #"^(NOUN|PROPN)$")
 
 (def pos-tagger
-  {:en (nlp/make-pos-tagger (io/resource "opennlp-en-ud-ewt-pos-1.3-2.5.4.bin"))
-   :de (nlp/make-pos-tagger (io/resource "opennlp-de-ud-gsd-pos-1.3-2.5.4.bin"))})
+  {:en (nlp/make-pos-tagger (io/resource "opennlp-en-ud-ewt-pos-1.4-3.0.1.bin"))
+   :de (nlp/make-pos-tagger (io/resource "opennlp-de-ud-gsd-pos-1.4-3.0.1.bin"))})
 
 (defn find-names [lang tokens]
   (if (seq tokens)

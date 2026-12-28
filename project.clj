@@ -158,10 +158,10 @@
                  ;; data processing and analysis
                  [clojure-opennlp "0.5.0" :exclusions [org.apache.opennlp/opennlp-tools]]
                  [org.apache.opennlp/opennlp-tools "3.0.1"]
-                 [org.apache.opennlp/opennlp-models-tokenizer-en "1.3.0"]
-                 [org.apache.opennlp/opennlp-models-tokenizer-de "1.3.0"]
-                 [org.apache.opennlp/opennlp-models-pos-en "1.3.0"]
-                 [org.apache.opennlp/opennlp-models-pos-de "1.3.0"]
+                 [org.apache.opennlp/opennlp-models-tokenizer-en "1.4.0"]
+                 [org.apache.opennlp/opennlp-models-tokenizer-de "1.4.0"]
+                 [org.apache.opennlp/opennlp-models-pos-en "1.4.0"]
+                 [org.apache.opennlp/opennlp-models-pos-de "1.4.0"]
                  [org.apache.tika/tika-parsers-standard-package "4.3.0"
                   :extension "pom"
                   :exclusions [org.bouncycastle/bcpkix-jdk18on org.bouncycastle/bcprov-jdk18on org.bouncycastle/bcutil-jdk18on]]
