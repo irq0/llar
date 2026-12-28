@@ -9,21 +9,21 @@
   },
   "dependencies": {
     "@mozilla/readability": "^0.6.0",
-    "dompurify": "^3.4.17",
-    "jsdom": "^31.0.1",
-    "metascraper": "^5.58.6",
-    "metascraper-amazon": "^5.58.4",
-    "metascraper-author": "^5.58.5",
-    "metascraper-date": "^5.58.4",
-    "metascraper-description": "^5.58.4",
-    "metascraper-image": "^5.58.4",
-    "metascraper-logo": "^5.58.4",
-    "metascraper-publisher": "^5.58.4",
-    "metascraper-title": "^5.58.4",
-    "metascraper-url": "^5.58.4"
+    "dompurify": "^3.5.2",
+    "jsdom": "^31.3.0",
+    "metascraper": "^6.0.9",
+    "metascraper-amazon": "^6.0.9",
+    "metascraper-author": "^6.0.9",
+    "metascraper-date": "^6.0.9",
+    "metascraper-description": "^6.0.9",
+    "metascraper-image": "^6.0.9",
+    "metascraper-logo": "^6.0.9",
+    "metascraper-publisher": "^6.0.9",
+    "metascraper-title": "^6.0.9",
+    "metascraper-url": "^6.0.9"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1",
-    "playwright": "1.65.1"
+    "@playwright/test": "1.66.1",
+    "playwright": "1.66.1"
   }
 }

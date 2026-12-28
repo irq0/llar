@@ -31,6 +31,9 @@ updates:
       day: monday
     commit-message:
       prefix: deps
+    # Major PostgreSQL upgrades require a database migration.
+    ignore:
+      - dependency-name: postgres
     groups:
       compose-images:
         patterns:

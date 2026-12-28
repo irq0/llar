@@ -54,7 +54,7 @@ test("Reader and Dashboard scripts run with the current frontend runtimes", asyn
       };
     });
     await addScript(page, "llar.js");
-    await page.waitForFunction(() => window.jQuery?.fn?.jquery === "4.0.0");
+    await page.waitForFunction(() => window.jQuery?.fn?.jquery === "4.1.0");
 
     assert.deepEqual(errors, []);
     await page.close();

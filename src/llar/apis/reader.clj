@@ -359,7 +359,7 @@
    [:link {:rel "stylesheet" :href "/static/llar.css?v=colors-1"}]])
 
 (defn html-footer []
-  [[:script {:src "/static/jquery/jquery.min.js?v=4.0.0"}]
+  [[:script {:src "/static/jquery/jquery.min.js?v=4.1.0"}]
    [:script {:src "/static/bootstrap/js/bootstrap.bundle.min.js"}]
    [:script {:src "/static/llar-value-inspector.js?v=clojure-3"}]
    [:script {:src "/static/llar.js?v=reader-annotations-04"}]])

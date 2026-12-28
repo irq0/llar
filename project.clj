@@ -57,9 +57,9 @@
   :repositories [["jitpack" "https://jitpack.io"]]
   :exclusions [org.slf4j/slf4j-nop]
   ;; Note: build uberjar before lein run
-  :dependencies [[org.clojure/clojure "1.12.6"]
+  :dependencies [[org.clojure/clojure "1.12.8"]
                  ;; logging
-                 [org.clojure/tools.logging "1.3.1"]
+                 [org.clojure/tools.logging "1.3.2"]
                  [org.slf4j/slf4j-api "2.0.20"]
                  [org.slf4j/jcl-over-slf4j "2.0.20"]
                  [org.slf4j/jul-to-slf4j "2.0.20"]
@@ -76,9 +76,9 @@
                  [org.clojure/data.json "2.5.2"]
                  [org.clojure/tools.cli "1.4.256"]
                  [org.clojure/tools.reader "1.6.0"]
-                 [org.babashka/sci "0.15.59"]
+                 [org.babashka/sci "0.15.60"]
                  [dev.weavejester/medley "1.10.0"]
-                 [com.fasterxml.jackson.core/jackson-databind "2.23.0"]
+                 [com.fasterxml.jackson.core/jackson-databind "2.23.1"]
                  [org.jsoup/jsoup "1.24.1"]
                  [org.apache.httpcomponents/httpcore "4.4.16"]
                  [org.bouncycastle/bcpkix-jdk18on "1.87"]
@@ -89,7 +89,7 @@
                  [riddley "0.2.2"]
                  [cheshire "6.2.1"]
                  [bk/ring-gzip "0.3.0"]
-                 [org.tukaani/xz "1.12"]
+                 [org.tukaani/xz "1.13"]
                  [table "0.5.0"]
                  [nio2 "0.2.3"]
                  [mount "0.1.24"]
@@ -102,15 +102,15 @@
                  [io.github.clj-kondo/config-slingshot-slingshot "1.0.0"]
                  [org.apache.commons/commons-compress "1.28.0"]
                  [org.apache.commons/commons-text "1.15.0"]
-                 [net.datafaker/datafaker "2.7.0"]
+                 [net.datafaker/datafaker "3.0.0"]
                  [commons-io/commons-io "2.22.0"]
                  [com.sun.activation/jakarta.activation "2.0.1"]
                  [com.google.guava/guava "33.7.2-jre"]
-                 [cider/cider-nrepl "0.64.1"]
+                 [cider/cider-nrepl "0.65.1"]
                  [potemkin "0.4.9" :exclusions [riddley]]
                  [mvxcvi/puget "1.3.4"]
                  [nrepl "1.8.0"]
-                 [djblue/portal "0.69.0"]
+                 [djblue/portal "0.69.2"]
                  [org.clojure/core.async "1.9.865" :exclusions [org.clojure/data.priority-map org.clojure/tools.analyzer.jvm org.tukaani/xz]]
                  [byte-streams "0.2.4" :exclusions [riddley]]
                  [com.nextjournal/beholder "1.0.3"]
@@ -138,9 +138,9 @@
                  [com.layerware/hugsql-adapter-next-jdbc "0.5.3"]
                  [com.github.seancorfield/next.jdbc "1.4.72"]
 
-                 [hikari-cp "4.1.0" :exclusions [org.slf4j/slf4j-api]]
-                 [org.postgresql/postgresql "42.7.14"]
-                 [migratus "1.6.8" :exclusions [org.clojure/tools.logging]]
+                 [hikari-cp "4.1.1" :exclusions [org.slf4j/slf4j-api]]
+                 [org.postgresql/postgresql "42.7.15"]
+                 [migratus "1.6.9" :exclusions [org.clojure/tools.logging]]
 
                  ;; webapp
                  [ring/ring-core "1.15.6"  :exclusions [commons-io]]
@@ -148,7 +148,7 @@
                  [ring/ring-devel "1.15.6" :exclusions [commons-io]]
                  [ring/ring-json "0.5.1" :exclusions [cheshire]]
                  [ring/ring-codec "1.3.0"]
-                 [compojure "1.7.2" :exclusions [commons-io medley]]
+                 [compojure "1.8.0" :exclusions [commons-io medley]]
 
                  ;; html
                  [hiccup "2.0.0"]
@@ -157,17 +157,17 @@
 
                  ;; data processing and analysis
                  [clojure-opennlp "0.5.0" :exclusions [org.apache.opennlp/opennlp-tools]]
-                 [org.apache.opennlp/opennlp-tools "2.5.12"]
+                 [org.apache.opennlp/opennlp-tools "3.0.1"]
                  [org.apache.opennlp/opennlp-models-tokenizer-en "1.3.0"]
                  [org.apache.opennlp/opennlp-models-tokenizer-de "1.3.0"]
                  [org.apache.opennlp/opennlp-models-pos-en "1.3.0"]
                  [org.apache.opennlp/opennlp-models-pos-de "1.3.0"]
-                 [org.apache.tika/tika-parsers-standard-package "4.2.0"
+                 [org.apache.tika/tika-parsers-standard-package "4.3.0"
                   :extension "pom"
                   :exclusions [org.bouncycastle/bcpkix-jdk18on org.bouncycastle/bcprov-jdk18on org.bouncycastle/bcutil-jdk18on]]
-                 [org.apache.tika/tika-langdetect-optimaize "4.2.0"]
-                 [org.apache.tika/tika-core "4.2.0" :exclusions [commons-io]]
+                 [org.apache.tika/tika-langdetect-optimaize "4.3.0"]
+                 [org.apache.tika/tika-core "4.3.0" :exclusions [commons-io]]
                  [cc.artifice/clj-ml "0.8.7" :exclusions [org.clojure/data.xml]]
 
                  ;; streaming services
-                 [com.github.TeamNewPipe/NewPipeExtractor "0.27.1"]])
+                 [com.github.TeamNewPipe/NewPipeExtractor "0.27.2"]])
