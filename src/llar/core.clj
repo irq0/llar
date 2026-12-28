@@ -139,6 +139,8 @@
      (mount/swap {#'appconfig/appconfig (appconfig/read-config-or-die)})
      (mount/start))
 
+    (log/info "Starting llar" (get-in appconfig/appconfig [:version :version]))
+
     (s/check-asserts true)
 
     (cond
